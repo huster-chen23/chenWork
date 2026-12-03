@@ -1,0 +1,56 @@
+[
+  {
+    "stage": 1,
+    "shotPath": "C:\\Users\\z50012790\\Desktop\\函数式作业\\educoder_assets\\lab1_stage1.png",
+    "title": "第1关：熟悉SML/NJ开发环境及使用",
+    "desc": "任务描述\n相关知识\n基本使用\n任务描述\n任务描述\n\n本关任务：熟悉SML/NJ开发环境及使用。\n\n相关知识\n\nSML/NJ是由贝尔实验室的David MacQueen和普林斯顿大学的Andrew Appel于1986年发起的。为了满足1997年SML的修订，1998年1月推出了110版本。头歌平台上部署的版本是v110.78。\n\nSML/NJ的项目主页在：http://www.smlnj.org/。 可以从该网站下载SML/NJ软件，也可以从教学资料中下载。\n\n软件安装好之后，运行sml命令，就可以进入SML/NJ的交互式环境，就可以开始学习编写Standard ML代码了。\n\n基本使用\n\n1.SML/NJ启动与结束\n    启动：命令行输入\"sml\"\n    退出：Ctrl+Z(Windows下)或Ctrl+D(Unix下)，回车\n    中止输入：Ctrl+C\n\n2.运行说明\n    '-'：顶级提示符，表示首行输入\n   '='：二级提示符，表示第二行及以后的输入行\n   每条语句以';'作为结束，否则回车后进入二级提示符，继续接受输入\n   输入程序：直接在提示符下输入（可以多行），或写入文件。\n   文件的加载和编译：use filename;\n        如：use \"D:\\\\sml\\\\test.sml\";\n   表达式计算的结果缺省赋值给变量\"it\",也可利用关键字\"val\"赋值给指定变量，如val a =4 ;\n\n任务描述\n\n请打开命令行窗口，键入\"sml\"命令，进入SML/NJ。在提示符下依次输入下列语句，观察并分析语句的执行结果及原因。\n3 + 4 ;\n3 + 4.0 ;\nit + 6 ;\nval it = \"Hello\" ;\nit + \"World\" ;\nit + 5 ;\nval a = 5 ;\na = 6 ;\na + 8 ;\nval twice = (fn x => 2 * x);\ntwice a ;\nlet x = 1 in x end ;\nfoo;\n[1,\"foo\"];\n\n切回到代码文件，找出(*** Begin )和( End ***)中代码的错误并修改，使程序正确运行，输出正确的计算结果。\n\n开始你的任务吧，祝你成功！",
+    "code": "(* 输出一个整数 *)\nfun printInt (a:int) = print(Int.toString(a)^\" \"); \n\n(* 输出一个实数 *)\nfun printReal (a:real) = print(Real.toString(a)^\" \");\n\n(* 读取一个整数 *)\nfun getInt () = Option.valOf (TextIO.scanStream (Int.scan StringCvt.DEC) TextIO.stdIn);\n    \n(* 读取一个实数 *)    \nfun getReal () = Option.valOf (TextIO.scanStream (Real.scan) TextIO.stdIn);\n    \n\n(*  完成Begin和End间代码的修改  *)    \n\n(*****Begin*****)\n\n val t = 5.0; \n fun area r = t * r;\n val m = getReal ();\n printReal(area m);\n\n(*****End*****)",
+    "prevHref": null,
+    "url": "https://www.educoder.net/tasks/fja4qkrhsz6v?homework_common_id=4128618"
+  },
+  {
+    "stage": 2,
+    "shotPath": "C:\\Users\\z50012790\\Desktop\\函数式作业\\educoder_assets\\lab1_stage2.png",
+    "title": "第2关：整数乘积mult",
+    "desc": "任务描述\n任务描述\n\n本关任务：参照函数sum完成mult函数的编写，实现求解整数列表中所有整数的乘积。\n\n函数sum用于求解整数列表中所有整数的和，函数定义如下：\n(* sum : int list -> int *）\n(* REQUIRES: true        *)\n(* ENSURES: sum(L) evaluates to the sum of the integers in L. *)\nfun sum [ ] = 0\n    | sum (x ::L) = x + (sum L);\n \n完成函数mult的编写，实现求解整数列表中所有整数的乘积。\n(* mult : int list -> int         *)\n(* REQUIRES: true        *)\n(* ENSURES: mult(L) evaluates to the product of the integers in L. *)\nfun mult [ ] =         (* FILL IN *)\n    | mult (x ::L) =     (* FILL IN *) \n\n开始你的任务吧，祝你成功！",
+    "code": "fun printInt (a:int) =\n    print(Int.toString(a)^\" \");\n\nfun getInt () =\n    Option.valOf (TextIO.scanStream (Int.scan StringCvt.DEC) TextIO.stdIn);\n    \nfun printIntList ( [] ) = ()\n  | printIntList ( x::xs ) = \n    let\n\tval tmp = printInt(x)\n    in\n\tprintIntList(xs)\n    end;\n\nfun getIntList ( 0 ) = []\n  | getIntList ( N:int) = getInt()::getIntList(N-1);\n    \n\n(*  完成Begin和End间代码的编写  *)\n\n(*****Begin*****)\n\n(* sum : int list -> int \t\t*)\n(* REQUIRES: true\t\t*)\n(* ENSURES: sum(L) evaluates to the sum of the integers in L. *)\nfun sum [ ] = 0\n    | sum (x ::L) = x + (sum L);\n\n(* mult : int list -> int \t\t*)\n(* REQUIRES: true\t\t*)\n(* ENSURES: mult(L) evaluates to the product of the integers in L. *)\nfun mult [ ] = 1\n    | mult (x ::L) = x * (mult L);\n\n(*****End*****)\n\n\nval n = getInt();\nval L = getIntList(n);\nprintInt(mult L);",
+    "prevHref": "https://www.educoder.net/tasks/fja4qkrhsz6v?homework_common_id=4128618",
+    "url": "https://www.educoder.net/tasks/yfbzj6wvtsua?homework_common_id=4128618"
+  },
+  {
+    "stage": 3,
+    "shotPath": "C:\\Users\\z50012790\\Desktop\\函数式作业\\educoder_assets\\lab1_stage3.png",
+    "title": "第3关：整数列表乘积Mult",
+    "desc": "任务描述\n任务描述\n\n本关任务：完成函数Mult: int list list -> int的编写,该函数调用mult 实现int list list中所有整数乘积的求解。\n\n(* Mult : int list list -> int     *)\n(* REQUIRES: true        *)\n(* ENSURES: Mult(R) evaluates to the product of all the integers in the lists of R. *)\n \nfun Mult [ ] =     (* FILL IN *)\n | Mult (r :: R) =     (* FILL IN *)\n\n开始你的任务吧，祝你成功！",
+    "code": "fun printInt (a:int) =\n    print(Int.toString(a)^\" \");\n\nfun getInt () =\n    Option.valOf (TextIO.scanStream (Int.scan StringCvt.DEC) TextIO.stdIn);\n    \nfun printIntList ( [] ) = ()\n  | printIntList ( x::xs ) = \n    let\n\tval tmp = printInt(x)\n    in\n\tprintIntList(xs)\n    end;\n\nfun getIntList ( 0 ) = []\n  | getIntList ( N:int) = getInt()::getIntList(N-1);\n\nfun getsubL ([], i) = ([],[])\n   | getsubL (xs, 0) = ([],xs)\n   | getsubL (x::xs, i) = \n\t let \n\t\tval (a,b) = getsubL(xs,i-1)\n\t in ((x::a),b)\n\tend;\n    \n    \n(*  完成Begin和End间代码的编写  *)\n\n(*****Begin*****)\n\n(* mult : int list -> int \t\t*)\n(* REQUIRES: true\t\t*)\n(* ENSURES: mult(L) evaluates to the product of the integers in L. *)\nfun mult [ ] = 1\n  | mult (x ::L) = x * (mult L);\n\n(* Mult : int list list -> int \t*)\n(* REQUIRES: true\t\t*)\n(* ENSURES: Mult(R) evaluates to the product of all the integers in the lists of R. *)\n \nfun Mult [ ] = 1\n  | Mult (r :: R) = (mult r) * (Mult R);\n\n\n(*****End*****)\n\n\nval L = getIntList(10);\nval (L1,L2) = getsubL(L,3);\nval (L3,L4) = getsubL(L2,2);\nval L5 = L1::L3::L4::[];\nprintInt(Mult L5);",
+    "prevHref": "https://www.educoder.net/tasks/yfbzj6wvtsua?homework_common_id=4128618",
+    "url": "https://www.educoder.net/tasks/yalujv7of9m3?homework_common_id=4128618"
+  },
+  {
+    "stage": 4,
+    "shotPath": "C:\\Users\\z50012790\\Desktop\\函数式作业\\educoder_assets\\lab1_stage4.png",
+    "title": "第4关：整数列表乘积Multx",
+    "desc": "任务描述\n任务描述\n\n本关任务：\n函数multx定义如下，试补充其函数说明，指出该函数的功能。\n(* multx : int list * int -> int             *)\n(* REQUIRES: true                *)\n(* ENSURES: multx (L, a) … (* FILL IN *)     *)\n\n fun multx([ ], a) = a\n      | multx(x :: L, a) = mult’ (L, x * a);\n\n利用multx定义函数Multx: int list list * int -> int，使对任意整数列表的列表R和整数a，该函数用于计算a与列表R中所有整数的乘积。该函数框架如下所示，试完成代码的编写。\nfun Multx( [ ], a) =     (* FILL IN *)\n    | Multx(r::R, a) =     (* FILL IN *)\n\n开始你的任务吧，祝你成功！",
+    "code": "fun printInt (a:int) =\n    print(Int.toString(a)^\" \");\n\nfun getInt () =\n    Option.valOf (TextIO.scanStream (Int.scan StringCvt.DEC) TextIO.stdIn);\n    \nfun printIntList ( [] ) = ()\n  | printIntList ( x::xs ) = \n    let\n\tval tmp = printInt(x)\n    in\n\tprintIntList(xs)\n    end;\n\nfun getIntList ( 0 ) = []\n  | getIntList ( N:int) = getInt()::getIntList(N-1);\n\nfun getsubL ([], i) = ([],[])\n   | getsubL (xs, 0) = ([],xs)\n   | getsubL (x::xs, i) = \n\t let \n\t\tval (a,b) = getsubL(xs,i-1)\n\t in ((x::a),b)\n\tend;\n    \n    \n(*  完成Begin和End间代码的编写  *)\n\n(*****Begin*****)\n\n(* multx : int list * int -> int \t\t\t*)\n(* REQUIRES: true\t\t\t\t*)\n(* ENSURES: multx(L, a) evaluates to the product of the integers in L times a. *)\n\n fun multx ([ ], a) = a\n  | multx (x :: L, a) = multx (L, x * a);\n\n(* Multx: int list list * int -> int *)\n(* REQUIRES: True               *)\n(* ENSURES: Multx(R, a) evaluates to the product of integers in R times a*)\n\nfun Multx( [ ], a) = a\n  | Multx(r::R, a) = Multx (R, multx (r, a));\n    \n(*****End*****)\n\n\nval L = getIntList(10);\nval (L1,L2) = getsubL(L,3);\nval (L3,L4) = getsubL(L2,2);\nval L5 = L1::L3::L4::[];\nprintInt(Multx(L5,10));",
+    "prevHref": "https://www.educoder.net/tasks/yalujv7of9m3?homework_common_id=4128618",
+    "url": "https://www.educoder.net/tasks/zvuhyf9er8km?homework_common_id=4128618"
+  },
+  {
+    "stage": 5,
+    "shotPath": "C:\\Users\\z50012790\\Desktop\\函数式作业\\educoder_assets\\lab1_stage5.png",
+    "title": "第5关：整数平方的计算square",
+    "desc": "任务描述\n任务描述\n\n本关任务：\n编写递归函数square实现整数平方的计算，即square n = n * n。\n要求：程序中可调用函数double，但不能使用整数乘法（*）运算。\n\n(* double : int -> int *)\n(* REQUIRES: n >= 0 *)\n(* ENSURES: double n evaluates to 2 * n.  *)\n\nfun double (0 : int) : int = 0\n    | double n = 2 + double (n - 1)\n\n开始你的任务吧，祝你成功！",
+    "code": "fun printInt (a:int) = print(Int.toString(a)^\" \"); \n\nfun getInt () = Option.valOf (TextIO.scanStream (Int.scan StringCvt.DEC) TextIO.stdIn);\n\n\n(*  完成Begin和End间代码的修改  *)    \n\n(*****Begin*****)\n\n(* double : int -> int *)\n(* REQUIRES: n >= 0 *)\n(* ENSURES: double n evaluates to 2 * n.*)\n\nfun double (0 : int) : int = 0\n    | double n = 2 + double (n - 1)\n\n(* 编写函数square*)\n\n(* square : int -> int *)\n(* REQUIRES: n >= 0 *)\n(* ENSURES: square n returns n * n *)\n\nfun square (0 : int) = 0\n | square n = square (n - 1) + double (n - 1) + 1\n\n\n(*****End*****)\n\n\nval n = getInt();\nprintInt(square n);",
+    "prevHref": "https://www.educoder.net/tasks/zvuhyf9er8km?homework_common_id=4128618",
+    "url": "https://www.educoder.net/tasks/3tv7ufser5zi?homework_common_id=4128618"
+  },
+  {
+    "stage": 6,
+    "shotPath": "C:\\Users\\z50012790\\Desktop\\函数式作业\\educoder_assets\\lab1_stage6.png",
+    "title": "第6关：ZIP和UNZIP",
+    "desc": "任务描述\n任务描述\n\n本关任务：\n编写函数实现下列功能：\n（1）zip: string list * int list -> (string * int) list\n    其功能是提取第一个string list中的第i个元素和第二个int list中的第i个元素组成结果list中的第i个二元组。如果两个list的长度不同，则结果的长度为两个参数list长度的最小值。\n（2）unzip: (string * int) list -> string list * int list\n    其功能是执行zip函数的反向操作，将二元组list中的元素分解成两个list，第一个list中的元素为参数中二元组的第一个元素的list，第二个list中的元素为参数中二元组的第二个元素的list。\n\n思考：对所有元素L1: string list和L2: int list，unzip( zip (L1, L2)) = (L1, L2)是否成立？如果成立，试证明之；否则说明原因。\n\n开始你的任务吧，祝你成功！",
+    "code": "fun printInt (a:int) =\n    print(Int.toString(a)^\" \");\n\nfun getInt () =\n    Option.valOf (TextIO.scanStream (Int.scan StringCvt.DEC) TextIO.stdIn);\n    \nfun printIntList ( [] ) = ()\n  | printIntList ( x::xs ) = \n    let\n\tval tmp = printInt(x)\n    in\n\tprintIntList(xs)\n    end;\n\nfun getIntList ( 0 ) = []\n  | getIntList ( N:int) = getInt()::getIntList(N-1);\n\n \n (*** Begin ***)\n (* zip : string list * int list -> (string * int) list *)\n fun zip ([],_) = []\n   | zip (_,[]) = []\n   | zip (x::xs, y::ys) = (x,y) :: zip(xs,ys);\n \n (* unzip : (string * int) list -> string list * int list *)\n fun unzip ([]) = ([],[])\n   | unzip ((x,y)::rest) = \n       let\n         val (xs,ys) = unzip(rest)\n       in\n         (x::xs, y::ys)\n       end;\n  \n (*** End ***)\n\n [(\"a\",1), (\"b\",2)] = zip([\"a\",\"b\"],[1,2]);\n print (Bool.toString it ^ \"\\n\");\n [(\"a\",1)]=zip([\"a\"],[1,2,3]);\n print (Bool.toString it ^ \"\\n\");\n [(\"a\",1), (\"b\",2)] = zip([\"a\",\"b\",\"c\",\"d\"],[1,2]);\n print (Bool.toString it ^ \"\\n\");\n\n ([\"a\",\"b\"],[1,2]) = unzip([(\"a\",1), (\"b\",2)]);\n print (Bool.toString it ^ \"\\n\");\n ([\"dragon\",\"llama\",\"muffin\"],[42,54,76]) = unzip([(\"dragon\",42),(\"llama\",54),(\"muffin\",76)]);\n print (Bool.toString it ^ \"\\n\");",
+    "prevHref": "https://www.educoder.net/tasks/3tv7ufser5zi?homework_common_id=4128618",
+    "url": "https://www.educoder.net/tasks/3g2qsitnozuw?homework_common_id=4128618"
+  }
+]
